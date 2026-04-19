@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('returns', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->unsignedBigInteger('loan_detail_id');
+            $table->boolean('charge')->default(false);
+            $table->integer('amount')->default(0);
+
+            $table->foreign('loan_detail_id')->references('id')->on('loan_detail')->onDelete('cascade');
         });
     }
 
