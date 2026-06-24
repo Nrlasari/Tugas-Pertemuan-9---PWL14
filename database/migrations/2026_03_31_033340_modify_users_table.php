@@ -25,10 +25,10 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-             $table->renameColumn('npm', 'id');
-             $table->renameCoumn('username', 'name');
-             $table->dropColumn('first_name');
-             $table->dropColumn('last_name');
+            $table->renameColumn('npm', 'id');
+            $table->renameColumn('username', 'name'); 
+            $table->dropColumn('first_name');
+            $table->dropColumn('last_name');
         });
     }
 };
